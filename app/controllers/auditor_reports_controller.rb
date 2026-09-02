@@ -1,4 +1,5 @@
 class AuditorReportsController < ApplicationController
+  authorize_resource
   before_action :set_auditor_report, only: %i[ show edit update destroy ]
 
   # GET /auditor_reports or /auditor_reports.json

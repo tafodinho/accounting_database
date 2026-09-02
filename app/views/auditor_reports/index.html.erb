@@ -11,4 +11,6 @@
   <% end %>
 </div>
 
-<%= link_to "New auditor report", new_auditor_report_path %>
+<% if current_user.admin? %>
+  <%= link_to "New auditor report", new_auditor_report_path %>
+<% end %>

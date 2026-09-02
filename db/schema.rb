@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_07_03_150917) do
+ActiveRecord::Schema[7.0].define(version: 2026_02_19_125636) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -21,7 +21,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_03_150917) do
     t.string "opinion"
     t.string "auditor"
     t.string "date_of_report"
-    t.integer "company_id", null: false
+    t.bigint "company_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["company_id"], name: "index_auditor_reports_on_company_id"
@@ -29,7 +29,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_03_150917) do
 
   create_table "balance_sheets", force: :cascade do |t|
     t.datetime "date_of_report"
-    t.integer "company_id", null: false
+    t.bigint "company_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.decimal "development_and_prospection_expenses"
@@ -89,7 +89,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_03_150917) do
   end
 
   create_table "cash_flows", force: :cascade do |t|
-    t.integer "company_id", null: false
+    t.bigint "company_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.decimal "net_cash_as_at_january_1st"
@@ -129,12 +129,13 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_03_150917) do
     t.string "CGA"
     t.string "manager"
     t.string "location"
+    t.string "address"
   end
 
   create_table "director_reports", force: :cascade do |t|
     t.string "body"
     t.string "date_of_report"
-    t.integer "company_id", null: false
+    t.bigint "company_id", null: false
     t.string "director_1"
     t.string "director_2"
     t.datetime "created_at", null: false
@@ -143,7 +144,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_03_150917) do
   end
 
   create_table "motor_alert_locks", force: :cascade do |t|
-    t.integer "alert_id", null: false
+    t.bigint "alert_id", null: false
     t.string "lock_timestamp", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -152,7 +153,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_03_150917) do
   end
 
   create_table "motor_alerts", force: :cascade do |t|
-    t.integer "query_id", null: false
+    t.bigint "query_id", null: false
     t.string "name", null: false
     t.text "description"
     t.text "to_emails", null: false
@@ -241,8 +242,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_03_150917) do
   end
 
   create_table "motor_note_tag_tags", force: :cascade do |t|
-    t.integer "tag_id", null: false
-    t.integer "note_id", null: false
+    t.bigint "tag_id", null: false
+    t.bigint "note_id", null: false
     t.index ["note_id", "tag_id"], name: "motor_note_tags_note_id_tag_id_index", unique: true
     t.index ["tag_id"], name: "index_motor_note_tag_tags_on_tag_id"
   end
@@ -321,7 +322,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_03_150917) do
   end
 
   create_table "motor_taggable_tags", force: :cascade do |t|
-    t.integer "tag_id", null: false
+    t.bigint "tag_id", null: false
     t.bigint "taggable_id", null: false
     t.string "taggable_type", null: false
     t.index ["tag_id"], name: "index_motor_taggable_tags_on_tag_id"
@@ -343,7 +344,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_03_150917) do
 
   create_table "profit_and_loss_accounts", force: :cascade do |t|
     t.datetime "date_of_report"
-    t.integer "company_id", null: false
+    t.bigint "company_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.decimal "sales_of_goods"

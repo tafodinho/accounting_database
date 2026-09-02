@@ -3,8 +3,12 @@
 <%= render @cash_flow %>
 
 <div>
-  <%= link_to "Edit this cash flow", edit_cash_flow_path(@cash_flow) %> |
+  <% if current_user.admin? %>
+    <%= link_to "Edit this cash flow", edit_cash_flow_path(@cash_flow) %> |
+  <% end %>
   <%= link_to "Back to cash flows", cash_flows_path %>
 
-  <%= button_to "Destroy this cash flow", @cash_flow, method: :delete %>
+  <% if current_user.admin? %>
+    <%= button_to "Destroy this cash flow", @cash_flow, method: :delete %>
+  <% end %>
 </div>

@@ -1,4 +1,5 @@
 class DirectorReportsController < ApplicationController
+  authorize_resource
   before_action :set_director_report, only: %i[ show edit update destroy ]
 
   # GET /director_reports or /director_reports.json

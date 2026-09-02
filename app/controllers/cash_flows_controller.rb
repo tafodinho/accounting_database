@@ -1,4 +1,5 @@
 class CashFlowsController < ApplicationController
+  authorize_resource
   before_action :set_cash_flow, only: %i[ show edit update destroy ]
 
   # GET /cash_flows or /cash_flows.json

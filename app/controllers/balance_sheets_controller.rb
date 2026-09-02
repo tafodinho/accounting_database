@@ -1,4 +1,5 @@
 class BalanceSheetsController < ApplicationController
+  authorize_resource
   before_action :set_balance_sheet, only: %i[ show edit update destroy ]
 
   # GET /balance_sheets or /balance_sheets.json

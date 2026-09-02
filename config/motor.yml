@@ -1,7 +1,10 @@
 ---
 engine_version: 0.4.26
-file_version: 2024-06-28 09:49:00.261557000 Z
+file_version: 2026-04-24 03:26:16.793432000 Z
 resources:
+- name: balance_sheet
+  preferences: {}
+  updated_at: 2026-04-24 03:26:16.793432000 +00:00
 - name: user
   preferences:
     columns:
@@ -19,11 +22,9 @@ resources:
 configs:
 - key: header.links
   value:
-  - name: Reports
-    link_type: reports
-  - name: Forms
-    link_type: forms
-  updated_at: 2024-06-28 09:49:00.261557000 +00:00
+  - name: "⭐ Star on GitHub"
+    path: https://github.com/motor-admin/motor-admin-rails
+  updated_at: 2026-02-19 11:51:41.378421000 +00:00
 queries:
 - id: 1
   name: balance sheet
@@ -80,7 +81,7 @@ alerts: []
 api_configs:
 - id: 1
   name: origin
-  url: origin
+  url: "/"
   preferences: {}
   description:
-  updated_at: 2024-06-03 15:10:30.233844000 +00:00
+  updated_at: 2026-02-19 11:51:41.403030000 +00:00

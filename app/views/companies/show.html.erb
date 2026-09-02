@@ -3,8 +3,12 @@
 <%= render @company %>
 
 <div>
-  <%= link_to "Edit this company", edit_company_path(@company) %> |
+  <% if current_user.admin? %>
+    <%= link_to "Edit this company", edit_company_path(@company) %> |
+  <% end %>
   <%= link_to "Back to companies", companies_path %>
 
-  <%= button_to "Destroy this company", @company, method: :delete %>
+  <% if current_user.admin? %>
+    <%= button_to "Destroy this company", @company, method: :delete %>
+  <% end %>
 </div>
