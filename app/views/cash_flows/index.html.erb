@@ -11,4 +11,6 @@
   <% end %>
 </div>
 
-<%= link_to "New cash flow", new_cash_flow_path %>
+<% if current_user.admin? %>
+  <%= link_to "New cash flow", new_cash_flow_path %>
+<% end %>

@@ -1,4 +1,5 @@
 class ProfitAndLossAccountsController < ApplicationController
+  authorize_resource
   before_action :set_profit_and_loss_account, only: %i[ show edit update destroy ]
 
   # GET /profit_and_loss_accounts or /profit_and_loss_accounts.json

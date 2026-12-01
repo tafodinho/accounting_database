@@ -7,6 +7,5 @@ class ModifyCompanies < ActiveRecord::Migration[7.0]
     add_column :companies, :CGA, :string
     add_column :companies, :manager, :string
     add_column :companies, :location, :string
-
   end
 end
