@@ -18,6 +18,8 @@ Rails.application.routes.draw do
   resources :profit_and_loss_accounts
   resources :director_reports
   resources :companies
+  resources :financial_statement_imports, only: [:new, :create]
+  get 'companies/import', to: redirect('/financial_statement_imports/new')
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Defines the root path route ("/")

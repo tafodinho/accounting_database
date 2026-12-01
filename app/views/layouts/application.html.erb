@@ -1,25 +1,181 @@
 <!DOCTYPE html>
-<html>
+<html class="h-full bg-slate-50">
   <head>
-    <title>AccountsDatabase</title>
+    <title>Accounting Database</title>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <%= csrf_meta_tags %> <%= csp_meta_tag %> 
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %> 
     <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %> 
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %> 
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <% if flash[:notice] %>
-				<div class="fixed flex justify-around  w-full top-0  p-4 mb-4 text-sm text-blue-800 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400" role="alert">
-					<%= notice %>
-				</div>
-			<% end %>
-			<% if flash[:alert] %>
-				<div class="fixed flex justify-around  w-full top-0  p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" role="alert">
-					<%= alert %>
-				</div>
-			<% end %>
+  <body class="h-full font-sans antialiased text-slate-800">
+    <% if user_signed_in? %>
+      <div class="min-h-full flex">
+        <!-- Desktop Sidebar -->
+        <aside class="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 bg-slate-900 shadow-xl z-20">
+          <div class="flex flex-col flex-grow pt-5 overflow-y-auto">
+            <!-- Brand -->
+            <div class="flex items-center flex-shrink-0 px-5 gap-3">
+              <div class="h-9 w-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white font-black text-lg shadow-md">
+                A
+              </div>
+              <div class="flex flex-col">
+                <span class="text-white font-bold text-base tracking-tight">AccountingDB</span>
+                <span class="text-xs text-indigo-400 font-medium">Financial Platform</span>
+              </div>
+            </div>
+
+            <!-- Main Navigation -->
+            <nav class="mt-8 flex-1 px-3 space-y-1.5">
+              <!-- Dedicated Upload Statements Action Button -->
+              <div class="pb-3 mb-3 border-b border-slate-800">
+                <%= link_to new_financial_statement_import_path, class: "group flex items-center gap-3 px-3 py-2.5 text-sm font-semibold rounded-xl transition-all duration-200 #{current_page?(new_financial_statement_import_path) ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'bg-indigo-950/60 text-indigo-200 hover:bg-indigo-600 hover:text-white border border-indigo-800/50'}" do %>
+                  <div class="p-1.5 rounded-lg #{current_page?(new_financial_statement_import_path) ? 'bg-indigo-700' : 'bg-indigo-900/80 group-hover:bg-indigo-500'}">
+                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                    </svg>
+                  </div>
+                  <span>Upload Statements</span>
+                  <span class="ml-auto text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-md bg-indigo-500/30 text-indigo-300">New</span>
+                <% end %>
+              </div>
+
+              <!-- General Navigation -->
+              <p class="px-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Workspace</p>
+
+              <%= link_to "/dashboard", class: "group flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition" do %>
+                <svg class="w-5 h-5 text-slate-400 group-hover:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                </svg>
+                <span>Dashboard</span>
+              <% end %>
+
+              <%= link_to companies_path, class: "group flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition #{current_page?(companies_path) ? 'bg-slate-800 text-white' : 'text-slate-300 hover:text-white hover:bg-slate-800'}" do %>
+                <svg class="w-5 h-5 text-slate-400 group-hover:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                </svg>
+                <span>Companies</span>
+              <% end %>
+
+              <p class="pt-4 px-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Financial Records</p>
+
+              <%= link_to balance_sheets_path, class: "group flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition #{current_page?(balance_sheets_path) ? 'bg-slate-800 text-white' : 'text-slate-300 hover:text-white hover:bg-slate-800'}" do %>
+                <svg class="w-5 h-5 text-slate-400 group-hover:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                <span>Balance Sheets</span>
+              <% end %>
+
+              <%= link_to profit_and_loss_accounts_path, class: "group flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition #{current_page?(profit_and_loss_accounts_path) ? 'bg-slate-800 text-white' : 'text-slate-300 hover:text-white hover:bg-slate-800'}" do %>
+                <svg class="w-5 h-5 text-slate-400 group-hover:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                </svg>
+                <span>Profit & Loss</span>
+              <% end %>
+
+              <%= link_to cash_flows_path, class: "group flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition #{current_page?(cash_flows_path) ? 'bg-slate-800 text-white' : 'text-slate-300 hover:text-white hover:bg-slate-800'}" do %>
+                <svg class="w-5 h-5 text-slate-400 group-hover:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span>Cash Flows</span>
+              <% end %>
+
+              <p class="pt-4 px-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Corporate Reports</p>
+
+              <%= link_to director_reports_path, class: "group flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition #{current_page?(director_reports_path) ? 'bg-slate-800 text-white' : 'text-slate-300 hover:text-white hover:bg-slate-800'}" do %>
+                <svg class="w-5 h-5 text-slate-400 group-hover:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+                <span>Director Reports</span>
+              <% end %>
+
+              <%= link_to auditor_reports_path, class: "group flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition #{current_page?(auditor_reports_path) ? 'bg-slate-800 text-white' : 'text-slate-300 hover:text-white hover:bg-slate-800'}" do %>
+                <svg class="w-5 h-5 text-slate-400 group-hover:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+                <span>Auditor Reports</span>
+              <% end %>
+            </nav>
+
+            <!-- User Footer -->
+            <div class="flex-shrink-0 p-4 border-t border-slate-800 bg-slate-950/40">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5 overflow-hidden">
+                  <div class="h-8 w-8 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center font-bold text-xs">
+                    <%= current_user.email.first.upcase %>
+                  </div>
+                  <div class="truncate">
+                    <p class="text-xs font-semibold text-white truncate"><%= current_user.email %></p>
+                    <span class="text-[10px] font-medium text-indigo-400"><%= current_user.admin? ? "Administrator" : "Member" %></span>
+                  </div>
+                </div>
+                <%= button_to destroy_user_session_path, method: :delete, title: "Sign out", class: "text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 transition" do %>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                  </svg>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Content Wrapper with Sidebar Offset -->
+        <div class="flex-1 md:pl-64 flex flex-col min-w-0">
+          <!-- Mobile Header -->
+          <header class="md:hidden bg-slate-900 text-white px-4 py-3 flex items-center justify-between shadow-md">
+            <div class="flex items-center gap-2">
+              <div class="h-7 w-7 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-sm">A</div>
+              <span class="font-bold text-sm">AccountingDB</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <%= link_to new_financial_statement_import_path, class: "px-2.5 py-1 text-xs font-semibold rounded-md bg-indigo-600 text-white" do %>
+                Upload
+              <% end %>
+              <%= link_to "Dashboard", "/dashboard", class: "text-xs text-slate-300 hover:text-white" %>
+            </div>
+          </header>
+
+          <!-- Flash Messages -->
+          <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 mt-4">
+            <% if flash[:notice] %>
+              <div class="p-4 mb-4 text-sm text-indigo-900 bg-indigo-50 border border-indigo-200 rounded-xl flex items-center gap-3 shadow-sm" role="alert">
+                <svg class="w-5 h-5 text-indigo-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span><%= notice %></span>
+              </div>
+            <% end %>
+            <% if flash[:alert] %>
+              <div class="p-4 mb-4 text-sm text-red-900 bg-red-50 border border-red-200 rounded-xl flex items-center gap-3 shadow-sm" role="alert">
+                <svg class="w-5 h-5 text-red-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                </svg>
+                <span><%= alert %></span>
+              </div>
+            <% end %>
+          </div>
+
+          <!-- Page Body -->
+          <main class="flex-1">
+            <%= yield %>
+          </main>
+        </div>
+      </div>
+    <% else %>
+      <!-- Unauthenticated (e.g. Login / Sign Up) -->
+      <% if flash[:notice] %>
+        <div class="fixed top-4 right-4 z-50 p-4 text-sm text-indigo-900 bg-indigo-50 border border-indigo-200 rounded-xl shadow-lg" role="alert">
+          <%= notice %>
+        </div>
+      <% end %>
+      <% if flash[:alert] %>
+        <div class="fixed top-4 right-4 z-50 p-4 text-sm text-red-900 bg-red-50 border border-red-200 rounded-xl shadow-lg" role="alert">
+          <%= alert %>
+        </div>
+      <% end %>
       <%= yield %>
+    <% end %>
   </body>
 </html>

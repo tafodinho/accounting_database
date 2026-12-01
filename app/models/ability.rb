@@ -12,6 +12,7 @@ class Ability
     # Only admins can create, update, or delete records
     if user.admin?
       can :manage, :all
+      can :manage, :financial_statement_import
     end
   end
 end

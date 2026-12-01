@@ -2,6 +2,37 @@
 engine_version: 0.4.26
 file_version: 2026-04-24 03:26:16.793432000 Z
 resources:
+- name: financial_statement_import
+  preferences:
+    display_name: "Upload Statements"
+    columns:
+    - name: file_attachment
+      display_name: "Excel Workbook (.xls, .xlsx)"
+    - name: status
+      display_name: "Status"
+      access_type: read_only
+    - name: filename
+      display_name: "File Name"
+      access_type: read_only
+    - name: company_id
+      display_name: "Company"
+      access_type: read_only
+    - name: error_message
+      display_name: "Errors"
+      access_type: read_only
+  updated_at: 2026-09-02 04:55:00.000000000 +00:00
+- name: active_storage/attachment
+  preferences:
+    visible: false
+  updated_at: 2026-09-02 04:55:00.000000000 +00:00
+- name: active_storage/blob
+  preferences:
+    visible: false
+  updated_at: 2026-09-02 04:55:00.000000000 +00:00
+- name: active_storage/variant_record
+  preferences:
+    visible: false
+  updated_at: 2026-09-02 04:55:00.000000000 +00:00
 - name: balance_sheet
   preferences: {}
   updated_at: 2026-04-24 03:26:16.793432000 +00:00
@@ -21,10 +52,8 @@ resources:
   updated_at: 2024-06-03 15:11:34.162050000 +00:00
 configs:
 - key: header.links
-  value:
-  - name: "⭐ Star on GitHub"
-    path: https://github.com/motor-admin/motor-admin-rails
-  updated_at: 2026-02-19 11:51:41.378421000 +00:00
+  value: []
+  updated_at: 2026-09-02 08:39:00.000000000 +00:00
 queries:
 - id: 1
   name: balance sheet

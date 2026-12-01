@@ -3,13 +3,13 @@
 one:
   body: MyString
   date_of_report: MyString
-  company_id: one
+  company: one
   director_1: MyString
   director_2: MyString
 
 two:
   body: MyString
   date_of_report: MyString
-  company_id: two
+  company: two
   director_1: MyString
   director_2: MyString
